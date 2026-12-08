@@ -16,12 +16,45 @@ Else
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+typedef struct {
+    int age;
+    char name[50];
+    bool el;
+} Vaccine;
+
+int main() {
+    Vaccine v;
+
+    scanf("%d %s", &v.age, v.name);
+
+    if (v.age > 18) {
+        v.el = true;
+    } else {
+        v.el = false;
+    }
+
+    printf("Age:%d\n", v.age);
+    printf("Name:%svaccine:%d\n", v.name,v.age);
+
+    if (v.el == true) {
+        printf("eligibility:yes\n");
+    } else {
+        printf("eligibility:no\n");
+    }
+
+    return 0;
+}
+```
 
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fed43050-0e35-4163-8599-6f0148eb61ff" />
+
 
 
 Result:
@@ -43,8 +76,44 @@ Algorithm:
 7.	Return 0
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+struct item
+{
+	int itemId;
+	int qty;
+	float price;
+	float amount;
+};
+
+int main()
+{
+	
+	struct item itm;	
+	struct item *pItem;	
+	
+	pItem = &itm;		
+	
+
+	scanf("%d",&pItem->itemId);
+
+	scanf("%f",&pItem->price);
+
+	scanf("%d",&pItem->qty);
+	
+
+	pItem->amount =(float)pItem->qty * pItem->price;
+	
+
+	printf("Id: %d",pItem->itemId);
+	printf("\nPrice: %f",pItem->price);
+	printf("\nQuantity: %d",pItem->qty);
+	printf("\nTotal Amount: %f",pItem->amount);
+	
+	return 0;
+}
+```
 
 
 
@@ -52,7 +121,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a674a771-0d5e-4ba2-b936-cd37ae304e24" />
+
 
 
 
@@ -85,16 +155,37 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    char filename[100];
+    scanf("%s",filename);
+    FILE *fp;
+    fp = fopen(filename, "w");
+    if(fp == NULL)
+    {
+        printf("Error opening file.\n");
+        return 1;
+    }
+    printf("%s File Created Successfully\n",filename);
+    printf("%s File Opened \n",filename);
+    fclose(fp);
+
+    printf("%s File Closed\n",filename);
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/79ca006b-8c7d-4aad-be67-11ee561935c7" />
 
-//paste your output here
 
 
 
@@ -133,15 +224,50 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char filename[100];
+    char text[100];
+
+    // Read file name
+    scanf("%s", filename);
+
+    fp = fopen(filename, "w");
+
+    if(fp == NULL)
+    {
+        printf("File could not be created.\n");
+        return 1;
+    }
+
+    scanf("%s", text);
+    fprintf(fp, "%s\n", text);
+
+    scanf("%s", text);
+    fprintf(fp, "%s\n", text);
+
+    scanf("%s", text);
+    fprintf(fp, "%s\n", text);
+    printf("%s Opened\n",filename);
+    printf("Data added Successfully");
+
+    fclose(fp);
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c43ec73a-5055-46e9-a423-af66904ae6b8" />
 
-//paste your output here
 
 
 
@@ -187,15 +313,43 @@ Algorithm:
 
 Program:
 
-//type your code here
+```c
+#include<stdio.h>
+#include<stdlib.h>
 
+typedef struct{
+    char sub[20];
+    int mark;
+} reg;
+
+int main(){
+
+    int n, i;
+    scanf("%d", &n);
+
+    reg *r;
+
+    r = (reg*) malloc(n * sizeof(reg));
+
+    for(i = 0; i < n; i++){
+        scanf("%s %d", r[i].sub, &r[i].mark);
+    }
+
+    for(i = 0; i < n; i++){
+        printf("%s  %d\n", r[i].sub, r[i].mark);
+    }
+
+    free(r);
+
+    return 0;
+}
+```
 
 
 
 Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2f9f4e1a-21bc-46f8-88ab-2e20c395f997" />
 
-
-//paste your output here
 
 
 
