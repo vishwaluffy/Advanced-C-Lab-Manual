@@ -13,11 +13,31 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#define MAX 100
+
+float stack[MAX];
+int top = -1;
+
+
+
+void display() {
+    if (top == -1) {
+        printf("Stack is empty\n");
+    } else {
+        for (int i = top; i >= 0; i--) {
+            printf("%.1f\n", stack[i]);
+        }
+    }
+}
+
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/31275056-170c-4a05-acad-f61f9873ed22" />
+
 
 
 
@@ -36,11 +56,22 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+int size=3,top=-1,stack[100];
+void push(int data) {
+    if (top == size - 1) {
+        printf("stack is full\n");
+    } else {
+        top++;
+        stack[top] = data;
+    }
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f2f0e0c9-3816-4dad-91fa-238653396d9f" />
+
 
 
 
@@ -61,12 +92,24 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
+```c
+int queue[50], rear=-1, front=-1;
+void display() {
+    if (front == -1 || front > rear) {
+        printf("No elements to display");
+    } else {
+        int i;
+        for (i = front; i <= rear; i++) {
+            printf("%d\n", queue[i]);
+        }
+    }
+}
 
-//type your code here
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a4d60785-7288-47ee-8e86-71350a73daa2" />
 
 
 Result:
@@ -86,11 +129,21 @@ Algorithm:
 
 Program:
 
-//type your code here
+```c
+int front,rear,queue[50];
+void enqueue(int data) {
+    if (front == -1) {
+        front = 0;
+    }
+    rear++;
+    queue[rear] = data;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/077653d4-271e-4b91-86b2-053603e299de" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,12 +173,20 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
-
-//type your code here
+```c
+int front, rear;
+void dequeue() {
+    if (front == -1 || front > rear) {
+        return;
+    } else {
+        front++;
+    }
+}
+```
 
 Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/71db5e28-a347-450b-a1ea-fceada4cf904" />
 
-//paste your output here
 
 
 Result:
