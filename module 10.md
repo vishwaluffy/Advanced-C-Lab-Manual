@@ -10,11 +10,32 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+struct Node {
+    char data;
+    struct Node *next;
+} *head;
+
+void search(char data) {
+    struct Node *ptr = head;
+    int position = 1;
+
+    while (ptr != NULL) {
+        if (ptr->data == data) {
+            printf("item %c found at location %d", data, position);
+            return;
+        }
+        ptr = ptr->next;
+        position++;
+    }
+
+    printf("Item not found\n");
+}
+```
 
 Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9e127533-8ccd-4e9a-974a-f10ee666e22d" />
 
-//paste your output here
 
 
 
@@ -34,11 +55,32 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+struct Node {
+    int data;
+    struct Node *next;
+} *head;
+
+void insert(int data) {
+    struct Node *new = (struct Node *)malloc(sizeof(struct Node));
+    new->data = data;
+    new->next = NULL;
+
+    if (head == NULL) {
+        head = new;
+        return;
+    }
+
+    struct Node *ptr = head;
+    while (ptr->next != NULL) {
+        ptr = ptr->next;
+    }
+    ptr->next = new;
+}
+```
 
 Output:
-
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3bb6365e-1591-4b3f-af9e-66c45746d457" />
 
  
 Result:
@@ -58,11 +100,27 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    float data;
+}*head;
+
+void display() {
+    struct Node *current = head;
+    while (current != NULL) {
+        printf("%.2f\n", current->data);
+        current = current->next;
+    }
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/db1af89d-4ff4-4494-8593-7edff3ff02de" />
+
 
 
 Result:
@@ -83,11 +141,39 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    int data;
+}*head;
+
+void insert(int data) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+    
+    if (head == NULL) {
+        newNode->prev = NULL;
+        head = newNode;
+        return;
+    }
+    
+    struct Node *current = head;
+    while (current->next != NULL) {
+        current = current->next;
+    }
+    
+    current->next = newNode;
+    newNode->prev = current;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e05a1269-25b0-4fd5-91cd-863acae515fb" />
+
 
 
 Result:
@@ -125,11 +211,37 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```c
+
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
+
+void delete() {
+    if (head == NULL) {
+        printf("UNDERFLOW\n");
+        return;
+    }
+    
+    struct Node *temp = head;
+    head = head->next;
+    
+    if (head != NULL) {
+        head->prev = NULL;
+    }
+    
+    free(temp);
+    printf("Node deleted\n");
+}
+```
 
 Output:
 
-//paste your output here
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/cdab6d75-7497-4c96-b814-617550a074d7" />
+
 
 
 
@@ -137,7 +249,6 @@ Output:
 
 Result:
 Thus, the function that deletes a given element from a linked list is verified successfully.
-
 
 
 
